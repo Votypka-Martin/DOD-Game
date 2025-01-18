@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../interpreter/acorn.js"></script>
+    <script src="../interpreter/babel.min.js"></script>
+    <script src="../interpreter/interpreter.js"></script>
+    <script src="../interpreter/register.js"></script>
+    <script src="../codemirror/cm6.bundle.min.js"></script>
+    <script src="../JS/Client/imageLoader.js"></script>
+    <script src="../JS/Client/deque.js"></script>
+    <script src="../JS/Client/animation.js"></script>
+    <script src="../JS/Client/vector.js"></script>   
+    <script src="../JS/Client/collisionDetection.js"></script>
+    <script src="../JS/Client/positionable.js"></script>
+    <script src="../JS/Client/circleCollider.js"></script>
+    <script src="../JS/Client/rectCollider.js"></script>
+    <script src="../JS/Client/wall.js"></script>
+    <script src="../JS/Client/line.js"></script>
+    <script src="../JS/Client/tank.js"></script>
+    <script src="../JS/Client/healthBar.js"></script>
+    <script src="../JS/Client/projectile.js"></script>
+    <script src="../JS/Client/levels.js"></script>
+</head>
+<body>
+    <h1>TankScript</h1>
+    <div id="main-container">
+        <div class="editor">
+            <div id="help">
+                <p id="description">Váš první úkol bude velmi jednoduchý - vytvořte program, který navede tank do pravého horního rohu mapy. K rozpohybování tanku použijte funkci <strong>jedVeSmeru</strong> , které zadáte v jakém směru má váš tank jet. Příklad použití funkce pro jízdu tanku pod úhlem 90°: <strong>jedVeSmeru(90)</strong></p>
+            </div>
+            <div id="code-container">
+            
+            </div>
+        </div>
+        <div id="run-controlls">
+            <input id="start-button" type="button" value="Spustit" onclick="start(level)">
+            <input style="background-color: red;" id="stop-button" type="button" value="Stop" onclick="stop()" disabled>
+            <input style="background-color: darkgoldenrod;" id="next-button" type="button" value="Další" onclick="nextLevel()" disabled>
+        </div>
+        <script>
+            const view = cm6.createEditorView(undefined, document.getElementById("code-container"));
+            const initialState = cm6.createEditorState("");
+            view.setState(initialState);
+            function evalCode() {
+                const code = view.state.doc.toString();
+                eval(code);
+            }
+        </script>
+        <div class="game-container">
+            <div class="health-bars" id="health-bars">
+                <div class="health-bar-container">
+                    <div>Hráč</div>
+                    <div class="health-bar-border">
+                        <div class="health-bar" id="health-bar1"></div>
+                    </div>
+                    
+                </div>
+                <div class="health-bar-container">
+                    <div>Nepřítel</div>
+                    <div class="health-bar-border">
+                        <div class="health-bar" id="health-bar2"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="canvas-container">
+    
+            </div>
+        </div>
+    </div>
+    
+    <script src="../JS/Client/script.js"></script>
+    <script>
+        level = 0;
+        loadLevel(0);
+    </script>
+</body>
+</html>
