@@ -1,0 +1,913 @@
+{
+    "tankSubsections": [
+        { "id": "all", "label": "Vše" },
+        { "id": "movement", "label": "Pohyb" },
+        { "id": "combat", "label": "Boj a radar" },
+        { "id": "sensors", "label": "Senzory a stav" },
+        { "id": "map", "label": "Mapa a úhly" }
+    ],
+    "basicsSubsections": [
+        { "id": "all", "label": "Vše" },
+        { "id": "variables", "label": "Proměnné" },
+        { "id": "conditions", "label": "Podmínky" },
+        { "id": "loops", "label": "Cykly" },
+        { "id": "functions", "label": "Funkce" }
+    ],
+    "functions": [
+        {
+            "id": "jedVeSmeru",
+            "name": "jedVeSmeru",
+            "signature": "jedVeSmeru(uhel)",
+            "pythonName": "jed_ve_smeru",
+            "pythonSignature": "jed_ve_smeru(uhel)",
+            "blockLabel": "jeď ve směru [úhel]",
+            "category": "movement",
+            "categoryLabel": "Pohyb",
+            "shortDescription": "Rozjede tank pod zadaným úhlem ve stupních.",
+            "description": "Nastaví směr jízdy a uvede tank do pohybu. Tank pokračuje v jízdě zvoleným směrem, dokud mu nezadáš jiný směr nebo ho nezastavíš.",
+            "params": [
+                {
+                    "name": "uhel",
+                    "type": "number",
+                    "description": "Směr jízdy ve stupních (0 = doprava, 90 = nahoru, 180 = doleva, 270 = dolů)."
+                }
+            ],
+            "returnType": "void",
+            "returns": "Nic nevrací.",
+            "example": "jedVeSmeru(90);",
+            "pythonExample": "jed_ve_smeru(90)",
+            "exampleDescription": "Tank se rozjede rovně nahoru (směr 90°).",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "tank_move",
+                            "inputs": {
+                                "ANGLE": {
+                                    "block": { "type": "math_number", "fields": { "NUM": 90 } }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "zastav",
+            "name": "zastav",
+            "signature": "zastav()",
+            "pythonName": "zastav",
+            "pythonSignature": "zastav()",
+            "blockLabel": "zastav tank",
+            "category": "movement",
+            "categoryLabel": "Pohyb",
+            "shortDescription": "Zastaví pohyb tanku.",
+            "description": "Ukončí aktuální pohyb tanku a zastaví jeho pásy.",
+            "params": [],
+            "returnType": "void",
+            "returns": "Nic nevrací.",
+            "example": "while (poziceX() < 400) {\n    jedVeSmeru(0);\n}\nzastav();",
+            "pythonExample": "while pozice_x() < 400:\n    jed_ve_smeru(0)\nzastav()",
+            "exampleDescription": "Tank pojede doprava, dokud jeho souřadnice X nedosáhne hodnoty 400, a poté zastaví.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_whileUntil",
+                            "fields": { "MODE": "WHILE" },
+                            "inputs": {
+                                "BOOL": {
+                                    "block": {
+                                        "type": "logic_compare",
+                                        "fields": { "OP": "LT" },
+                                        "inputs": {
+                                            "A": { "block": { "type": "tank_pos_x" } },
+                                            "B": { "block": { "type": "math_number", "fields": { "NUM": 400 } } }
+                                        }
+                                    }
+                                },
+                                "DO": {
+                                    "block": {
+                                        "type": "tank_move",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 0 } } }
+                                        }
+                                    }
+                                }
+                            },
+                            "next": {
+                                "block": { "type": "tank_stop" }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "vystrel",
+            "name": "vystrel",
+            "signature": "vystrel(uhel)",
+            "pythonName": "vystrel",
+            "pythonSignature": "vystrel(uhel)",
+            "blockLabel": "vystřel ve směru [úhel]",
+            "category": "combat",
+            "categoryLabel": "Boj a radar",
+            "shortDescription": "Otočí věž a vystřelí projektil v zadaném směru.",
+            "description": "Natočí hlaveň tanku do zadaného směru a vystřelí projektil. Mezi jednotlivými výstřely je krátká prodleva na přebití (1 sekunda).",
+            "params": [
+                {
+                    "name": "uhel",
+                    "type": "number",
+                    "description": "Směr výstřelu ve stupních (0 = doprava, 90 = nahoru, 180 = doleva, 270 = dolů)."
+                }
+            ],
+            "returnType": "void",
+            "returns": "Nic nevrací.",
+            "example": "while (true) {\n    vystrel(45);\n}",
+            "pythonExample": "while True:\n    vystrel(45)",
+            "exampleDescription": "Tank bude v nekonečném cyklu opakovaně střílet šikmo doprava nahoru pod úhlem 45°.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "tank_forever",
+                            "inputs": {
+                                "DO": {
+                                    "block": {
+                                        "type": "tank_shoot",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 45 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "skenuj",
+            "name": "skenuj",
+            "signature": "skenuj(smer, rozptyl)",
+            "pythonName": "skenuj",
+            "pythonSignature": "skenuj(smer, rozptyl)",
+            "blockLabel": "skenuj směr [směr] rozptyl [rozptyl]",
+            "category": "combat",
+            "categoryLabel": "Boj a radar",
+            "shortDescription": "Prohledá zadaný úhel radarem a vrátí vzdálenost nepřítele.",
+            "description": "Nasměruje radar pod zvoleným úhlem a zkontroluje výsek o šířce dané parametrem rozptyl. Pokud se v paprsku nachází nepřátelský tank, vrátí jeho vzdálenost.",
+            "params": [
+                {
+                    "name": "smer",
+                    "type": "number",
+                    "description": "Středový úhel skenování ve stupních."
+                },
+                {
+                    "name": "rozptyl",
+                    "type": "number",
+                    "description": "Šířka skenovaného výseku ve stupních (např. 5 nebo 10)."
+                }
+            ],
+            "returnType": "number",
+            "returns": "Vzdálenost nepřítele v pixelech, nebo Infinity, pokud v paprsku není.",
+            "example": "if (skenuj(45, 10) < Infinity) {\n    vystrel(45);\n}",
+            "pythonExample": "import math\n\nif skenuj(45, 10) < math.inf:\n    vystrel(45)",
+            "exampleDescription": "Radar prohledá výsek pod úhlem 45° s rozptylem 10°. Pokud se v tomto směru nachází nepřítel, tank na něj vystřelí.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_if",
+                            "inputs": {
+                                "IF0": {
+                                    "block": {
+                                        "type": "logic_compare",
+                                        "fields": { "OP": "LT" },
+                                        "inputs": {
+                                            "A": {
+                                                "block": {
+                                                    "type": "tank_scan",
+                                                    "inputs": {
+                                                        "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 45 } } },
+                                                        "SPREAD": { "block": { "type": "math_number", "fields": { "NUM": 10 } } }
+                                                    }
+                                                }
+                                            },
+                                            "B": { "block": { "type": "tank_infinity" } }
+                                        }
+                                    }
+                                },
+                                "DO0": {
+                                    "block": {
+                                        "type": "tank_shoot",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 45 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "poziceX",
+            "name": "poziceX",
+            "signature": "poziceX()",
+            "pythonName": "pozice_x",
+            "pythonSignature": "pozice_x()",
+            "blockLabel": "pozice X",
+            "category": "sensors",
+            "categoryLabel": "Senzory a stav",
+            "shortDescription": "Vrátí aktuální vodorovnou souřadnici X tanku (0 až 500).",
+            "description": "Vrací vodorovnou polohu středu tvého tanku v aréně. Hodnota 0 odpovídá levému okraji a hodnota 500 pravému okraji mapy.",
+            "params": [],
+            "returnType": "number",
+            "returns": "Číslo představující souřadnici X.",
+            "example": "while (poziceX() < 450) {\n    jedVeSmeru(0);\n}",
+            "pythonExample": "while pozice_x() < 450:\n    jed_ve_smeru(0)",
+            "exampleDescription": "Tank pojede doprava, dokud jeho vodorovná souřadnice X nedosáhne alespoň 450 (u pravého okraje arény).",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_whileUntil",
+                            "fields": { "MODE": "WHILE" },
+                            "inputs": {
+                                "BOOL": {
+                                    "block": {
+                                        "type": "logic_compare",
+                                        "fields": { "OP": "LT" },
+                                        "inputs": {
+                                            "A": { "block": { "type": "tank_pos_x" } },
+                                            "B": { "block": { "type": "math_number", "fields": { "NUM": 450 } } }
+                                        }
+                                    }
+                                },
+                                "DO": {
+                                    "block": {
+                                        "type": "tank_move",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 0 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "poziceY",
+            "name": "poziceY",
+            "signature": "poziceY()",
+            "pythonName": "pozice_y",
+            "pythonSignature": "pozice_y()",
+            "blockLabel": "pozice Y",
+            "category": "sensors",
+            "categoryLabel": "Senzory a stav",
+            "shortDescription": "Vrátí aktuální svislou souřadnici Y tanku (0 až 500).",
+            "description": "Vrací svislou polohu středu tvého tanku v aréně. Hodnota 0 odpovídá dolnímu okraji a hodnota 500 hornímu okraji mapy.",
+            "params": [],
+            "returnType": "number",
+            "returns": "Číslo představující souřadnici Y.",
+            "example": "while (poziceY() < 450) {\n    jedVeSmeru(90);\n}",
+            "pythonExample": "while pozice_y() < 450:\n    jed_ve_smeru(90)",
+            "exampleDescription": "Tank pojede nahoru, dokud jeho svislá souřadnice Y nedosáhne alespoň 450 (u horního okraje arény).",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_whileUntil",
+                            "fields": { "MODE": "WHILE" },
+                            "inputs": {
+                                "BOOL": {
+                                    "block": {
+                                        "type": "logic_compare",
+                                        "fields": { "OP": "LT" },
+                                        "inputs": {
+                                            "A": { "block": { "type": "tank_pos_y" } },
+                                            "B": { "block": { "type": "math_number", "fields": { "NUM": 450 } } }
+                                        }
+                                    }
+                                },
+                                "DO": {
+                                    "block": {
+                                        "type": "tank_move",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 90 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "narazDoZdi",
+            "name": "narazDoZdi",
+            "signature": "narazDoZdi()",
+            "pythonName": "naraz_do_zdi",
+            "pythonSignature": "naraz_do_zdi()",
+            "blockLabel": "náraz do zdi",
+            "category": "sensors",
+            "categoryLabel": "Senzory a stav",
+            "shortDescription": "Zjistí, zda tank právě naráží do zdi nebo překážky.",
+            "description": "Vrací logickou hodnotu podle toho, zda je tank v kontaktu s okrajem mapy nebo jinou překážkou.",
+            "params": [],
+            "returnType": "boolean",
+            "returns": "true při nárazu, jinak false.",
+            "example": "while (!narazDoZdi()) {\n    jedVeSmeru(0);\n}",
+            "pythonExample": "while not naraz_do_zdi():\n    jed_ve_smeru(0)",
+            "exampleDescription": "Tank pojede doprava tak dlouho, dokud nenarazí do zdi nebo okraje mapy.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_whileUntil",
+                            "fields": { "MODE": "WHILE" },
+                            "inputs": {
+                                "BOOL": {
+                                    "block": {
+                                        "type": "logic_negate",
+                                        "inputs": {
+                                            "BOOL": { "block": { "type": "tank_wall_hit" } }
+                                        }
+                                    }
+                                },
+                                "DO": {
+                                    "block": {
+                                        "type": "tank_move",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 0 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "zivoty",
+            "name": "zivoty",
+            "signature": "zivoty()",
+            "pythonName": "zivoty",
+            "pythonSignature": "zivoty()",
+            "blockLabel": "životy",
+            "category": "sensors",
+            "categoryLabel": "Senzory a stav",
+            "shortDescription": "Vrátí aktuální počet životů tvého tanku.",
+            "description": "Vrací zbývající zdraví tvého tanku. Na začátku úrovně má tank 100 životů.",
+            "params": [],
+            "returnType": "number",
+            "returns": "Číslo v rozsahu 0 až 100.",
+            "example": "if (zivoty() < 50) {\n    jedVeSmeru(180);\n}",
+            "pythonExample": "if zivoty() < 50:\n    jed_ve_smeru(180)",
+            "exampleDescription": "Pokud tanku zbývá méně než 50 životů, začne ujíždět doleva (směr 180°).",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_if",
+                            "inputs": {
+                                "IF0": {
+                                    "block": {
+                                        "type": "logic_compare",
+                                        "fields": { "OP": "LT" },
+                                        "inputs": {
+                                            "A": { "block": { "type": "tank_health" } },
+                                            "B": { "block": { "type": "math_number", "fields": { "NUM": 50 } } }
+                                        }
+                                    }
+                                },
+                                "DO0": {
+                                    "block": {
+                                        "type": "tank_move",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 180 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "zivotyProtivnika",
+            "name": "zivotyProtivnika",
+            "signature": "zivotyProtivnika()",
+            "pythonName": "zivoty_protivnika",
+            "pythonSignature": "zivoty_protivnika()",
+            "blockLabel": "životy protivníka",
+            "category": "sensors",
+            "categoryLabel": "Senzory a stav",
+            "shortDescription": "Vrátí aktuální počet životů nepřátelského tanku.",
+            "description": "Vrací zbývající zdraví soupeře v aréně. Lze použít například jako podmínku cyklu pro boj.",
+            "params": [],
+            "returnType": "number",
+            "returns": "Číslo v rozsahu 0 až 100.",
+            "example": "while (zivotyProtivnika() > 0) {\n    vystrel(45);\n}",
+            "pythonExample": "while zivoty_protivnika() > 0:\n    vystrel(45)",
+            "exampleDescription": "Tank bude opakovaně střílet pod úhlem 45°, dokud má nepřátelský tank ještě nějaké životy.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_whileUntil",
+                            "fields": { "MODE": "WHILE" },
+                            "inputs": {
+                                "BOOL": {
+                                    "block": {
+                                        "type": "logic_compare",
+                                        "fields": { "OP": "GT" },
+                                        "inputs": {
+                                            "A": { "block": { "type": "tank_enemy_health" } },
+                                            "B": { "block": { "type": "math_number", "fields": { "NUM": 0 } } }
+                                        }
+                                    }
+                                },
+                                "DO": {
+                                    "block": {
+                                        "type": "tank_shoot",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 45 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "tankGuides": [
+        {
+            "id": "souřadnice-a-uhly",
+            "title": "Souřadnice a úhly v aréně",
+            "category": "map",
+            "categoryLabel": "Mapa a úhly",
+            "description": "Mapa má rozměr 500 x 500 pixelů. Souřadnice X roste zleva doprava (0 až 500), souřadnice Y zdola nahoru (0 dole až 500 nahoře). Úhly se zadávají ve stupních: 0° = doprava, 90° = nahoru, 180° = doleva, 270° = dolů.",
+            "example": "jedVeSmeru(45);",
+            "pythonExample": "jed_ve_smeru(45)",
+            "exampleDescription": "Tank se rozjede pod úhlem 45°, tedy šikmo doprava nahoru.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "tank_move",
+                            "inputs": {
+                                "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 45 } } }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "basics": [
+        {
+            "id": "basic-variables-create",
+            "title": "Vytvoření a použití proměnné",
+            "category": "variables",
+            "categoryLabel": "Proměnné",
+            "description": "Proměnná slouží k uložení hodnoty (např. úhlu nebo souřadnice), se kterou chceš dál pracovat. V JavaScriptu ji vytvoříš klíčovým slovem var (nebo let) a přiřazením pomocí znaku =.",
+            "pythonDescription": "Proměnná slouží k uložení hodnoty (např. úhlu nebo souřadnice), se kterou chceš dál pracovat. V Pythonu ji vytvoříš prostým přiřazením názvu a hodnoty pomocí znaku =.",
+            "blockDescription": "Proměnná slouží k uložení hodnoty, se kterou můžeš pracovat na více místech. V kategorii Proměnné klikni na Vytvořit proměnnou a použij blok nastav pro uložení hodnoty.",
+            "example": "var smer = 90;\njedVeSmeru(smer);",
+            "pythonExample": "smer = 90\njed_ve_smeru(smer)",
+            "exampleDescription": "Uloží hodnotu 90 do proměnné smer a poté tank rozjede ve směru uloženém v této proměnné (nahoru).",
+            "blockExample": {
+                "variables": [
+                    { "id": "doc_var_smer", "name": "smer" }
+                ],
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "variables_set",
+                            "fields": { "VAR": { "id": "doc_var_smer" } },
+                            "inputs": {
+                                "VALUE": { "block": { "type": "math_number", "fields": { "NUM": 90 } } }
+                            },
+                            "next": {
+                                "block": {
+                                    "type": "tank_move",
+                                    "inputs": {
+                                        "ANGLE": { "block": { "type": "variables_get", "fields": { "VAR": { "id": "doc_var_smer" } } } }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "basic-variables-update",
+            "title": "Změna hodnoty proměnné",
+            "category": "variables",
+            "categoryLabel": "Proměnné",
+            "description": "Hodnotu již existující proměnné můžeš kdykoli přepsat nebo zvětšit na základě její předchozí hodnoty. To se hodí například při postupném otáčení radaru.",
+            "pythonDescription": "Hodnotu proměnné můžeš kdykoli přepsat nebo zvětšit na základě její předchozí hodnoty. To se hodí například při postupném otáčení radaru.",
+            "blockDescription": "Hodnotu proměnné můžeš kdykoli změnit pomocí bloku nastav v kombinaci s aritmetickými bloky z kategorie Matematika.",
+            "example": "var uhel = 0;\nuhel = uhel + 15;\nvystrel(uhel);",
+            "pythonExample": "uhel = 0\nuhel = uhel + 15\nvystrel(uhel)",
+            "exampleDescription": "Vytvoří proměnnou uhel s hodnotou 0, zvětší ji o 15 a poté vystřelí pod novým úhlem 15°.",
+            "blockExample": {
+                "variables": [
+                    { "id": "doc_var_uhel", "name": "uhel" }
+                ],
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "variables_set",
+                            "fields": { "VAR": { "id": "doc_var_uhel" } },
+                            "inputs": {
+                                "VALUE": { "block": { "type": "math_number", "fields": { "NUM": 0 } } }
+                            },
+                            "next": {
+                                "block": {
+                                    "type": "variables_set",
+                                    "fields": { "VAR": { "id": "doc_var_uhel" } },
+                                    "inputs": {
+                                        "VALUE": {
+                                            "block": {
+                                                "type": "math_arithmetic",
+                                                "fields": { "OP": "ADD" },
+                                                "inputs": {
+                                                    "A": { "block": { "type": "variables_get", "fields": { "VAR": { "id": "doc_var_uhel" } } } },
+                                                    "B": { "block": { "type": "math_number", "fields": { "NUM": 15 } } }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "next": {
+                                        "block": {
+                                            "type": "tank_shoot",
+                                            "inputs": {
+                                                "ANGLE": { "block": { "type": "variables_get", "fields": { "VAR": { "id": "doc_var_uhel" } } } }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "basic-conditions-if",
+            "title": "Podmínka if / else",
+            "category": "conditions",
+            "categoryLabel": "Podmínky",
+            "description": "Podmínka if rozhoduje, zda se určitý blok kódu provede. Pokud podmínka v kulatých závorkách platí, vykoná se větev if; pokud neplatí, vykoná se volitelná větev else.",
+            "pythonDescription": "Podmínka if rozhoduje, zda se odsazený blok kódu pod dvojtečkou provede. Pokud podmínka neplatí, vykoná se volitelná větev else (případně další větev elif).",
+            "blockDescription": "Blok pokud (kategorie Logika) vykoná vložené příkazy jen tehdy, když platí zadaná podmínka. Kliknutím na ozubené kolečko na bloku můžeš přidat větev jinak.",
+            "example": "if (poziceX() < 250) {\n    jedVeSmeru(0);\n} else {\n    jedVeSmeru(90);\n}",
+            "pythonExample": "if pozice_x() < 250:\n    jed_ve_smeru(0)\nelse:\n    jed_ve_smeru(90)",
+            "exampleDescription": "Pokud je tank v levé polovině arény (X < 250), jede doprava; jinak jede nahoru.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_if",
+                            "extraState": { "hasElse": true },
+                            "inputs": {
+                                "IF0": {
+                                    "block": {
+                                        "type": "logic_compare",
+                                        "fields": { "OP": "LT" },
+                                        "inputs": {
+                                            "A": { "block": { "type": "tank_pos_x" } },
+                                            "B": { "block": { "type": "math_number", "fields": { "NUM": 250 } } }
+                                        }
+                                    }
+                                },
+                                "DO0": {
+                                    "block": {
+                                        "type": "tank_move",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 0 } } }
+                                        }
+                                    }
+                                },
+                                "ELSE": {
+                                    "block": {
+                                        "type": "tank_move",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 90 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "basic-conditions-logic",
+            "title": "Porovnávání a logické operátory",
+            "category": "conditions",
+            "categoryLabel": "Podmínky",
+            "description": "Hodnoty lze porovnávat operátory <, >, <=, >=, === a !==. Více podmínek spojíš pomocí && (a zároveň), || (nebo) a obrátíš pomocí ! (negace).",
+            "pythonDescription": "Hodnoty lze porovnávat operátory <, >, <=, >=, == a !=. Více podmínek spojíš klíčovými slovy and (a zároveň), or (nebo) a obrátíš pomocí not (negace).",
+            "blockDescription": "V kategorii Logika najdeš porovnávací blok (=, <, >), logické spojky (a zároveň, nebo) a blok není pro obrácení podmínky.",
+            "example": "if (poziceX() > 200 && poziceY() > 200) {\n    vystrel(45);\n}",
+            "pythonExample": "if pozice_x() > 200 and pozice_y() > 200:\n    vystrel(45)",
+            "exampleDescription": "Tank vystřelí pod úhlem 45° pouze tehdy, když jsou současně obě jeho souřadnice X i Y větší než 200.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_if",
+                            "inputs": {
+                                "IF0": {
+                                    "block": {
+                                        "type": "logic_operation",
+                                        "fields": { "OP": "AND" },
+                                        "inputs": {
+                                            "A": {
+                                                "block": {
+                                                    "type": "logic_compare",
+                                                    "fields": { "OP": "GT" },
+                                                    "inputs": {
+                                                        "A": { "block": { "type": "tank_pos_x" } },
+                                                        "B": { "block": { "type": "math_number", "fields": { "NUM": 200 } } }
+                                                    }
+                                                }
+                                            },
+                                            "B": {
+                                                "block": {
+                                                    "type": "logic_compare",
+                                                    "fields": { "OP": "GT" },
+                                                    "inputs": {
+                                                        "A": { "block": { "type": "tank_pos_y" } },
+                                                        "B": { "block": { "type": "math_number", "fields": { "NUM": 200 } } }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "DO0": {
+                                    "block": {
+                                        "type": "tank_shoot",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 45 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "basic-loops-while",
+            "title": "Cyklus while (opakuj dokud)",
+            "category": "loops",
+            "categoryLabel": "Cykly",
+            "description": "Cyklus while opakuje příkazy uvnitř složených závorek tak dlouho, dokud platí podmínka. Používá se, když předem nevíš přesný počet opakování.",
+            "pythonDescription": "Cyklus while opakuje odsazené příkazy pod dvojtečkou tak dlouho, dokud platí podmínka. Používá se, když předem nevíš přesný počet opakování.",
+            "blockDescription": "Blok opakovat když (kategorie Cykly) opakuje vložené bloky tak dlouho, dokud platí zadaná podmínka.",
+            "example": "while (poziceX() < 450) {\n    jedVeSmeru(0);\n}\nzastav();",
+            "pythonExample": "while pozice_x() < 450:\n    jed_ve_smeru(0)\nzastav()",
+            "exampleDescription": "Tank jede doprava, dokud nedosáhne souřadnice X = 450. Jakmile podmínka přestane platit, cyklus skončí a tank zastaví.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_whileUntil",
+                            "fields": { "MODE": "WHILE" },
+                            "inputs": {
+                                "BOOL": {
+                                    "block": {
+                                        "type": "logic_compare",
+                                        "fields": { "OP": "LT" },
+                                        "inputs": {
+                                            "A": { "block": { "type": "tank_pos_x" } },
+                                            "B": { "block": { "type": "math_number", "fields": { "NUM": 450 } } }
+                                        }
+                                    }
+                                },
+                                "DO": {
+                                    "block": {
+                                        "type": "tank_move",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 0 } } }
+                                        }
+                                    }
+                                }
+                            },
+                            "next": {
+                                "block": { "type": "tank_stop" }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "basic-loops-for",
+            "title": "Cyklus s pevným počtem opakování",
+            "category": "loops",
+            "categoryLabel": "Cykly",
+            "description": "Cyklus for provede blok kódu přesně zadaný početkrát. Hodí se například při procházení pevné řady kroků nebo úhlů.",
+            "pythonDescription": "Cyklus for s funkcí range(n) provede odsazený blok kódu přesně n-krát. Hodí se pro opakování pevného počtu kroků nebo procházení úhlů.",
+            "blockDescription": "Blok opakuj N-krát (kategorie Cykly) provede vložené bloky přesně zadaný početkrát. Pro nekonečné opakování použij blok opakuj stále.",
+            "example": "for (var i = 0; i < 10; i++) {\n    vystrel(45);\n}",
+            "pythonExample": "for i in range(10):\n    vystrel(45)",
+            "exampleDescription": "Cyklus se provede přesně 10krát a opakovaně zadá tanku příkaz ke střelbě pod úhlem 45°.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "controls_repeat_ext",
+                            "inputs": {
+                                "TIMES": { "block": { "type": "math_number", "fields": { "NUM": 10 } } },
+                                "DO": {
+                                    "block": {
+                                        "type": "tank_shoot",
+                                        "inputs": {
+                                            "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 45 } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "basic-functions-simple",
+            "title": "Vlastní funkce",
+            "category": "functions",
+            "categoryLabel": "Funkce",
+            "description": "Funkce umožňuje pojmenovat skupinu příkazů a opakovaně ji volat na různých místech programu bez kopírování kódu. V JavaScriptu ji definuješ klíčovým slovem function. Funkce se vykoná pouze tehdy, když se provede její volání – samotná definice bez volání k jejímu vykonání nepovede.",
+            "pythonDescription": "Funkce umožňuje pojmenovat skupinu příkazů a opakovaně ji volat na různých místech programu bez kopírování kódu. V Pythonu ji definuješ klíčovým slovem def. Funkce se vykoná pouze tehdy, když se provede její volání – samotná definice bez volání k jejímu vykonání nepovede.",
+            "blockDescription": "V kategorii Funkce můžeš vytvořit vlastní pojmenovaný blok příkazů a poté ho volat libovolněkrát z jiných míst programu. Funkce se vykoná pouze tehdy, když do programu vložíš blok jejího volání – samotná definice funkce bez volání k jejímu vykonání nepovede.",
+            "example": "function jedKeStredu() {\n    while (poziceX() < 250) {\n        jedVeSmeru(0);\n    }\n    zastav();\n}\n\njedKeStredu();",
+            "pythonExample": "def jed_ke_stredu():\n    while pozice_x() < 250:\n        jed_ve_smeru(0)\n    zastav()\n\njed_ke_stredu()",
+            "exampleDescription": "Definuje vlastní funkci, která dojede na souřadnici X = 250 a zastaví tank, a následně tuto funkci spustí.",
+            "blockExample": {
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "procedures_defnoreturn",
+                            "x": 0,
+                            "y": 0,
+                            "fields": { "NAME": "jedKeStredu" },
+                            "inputs": {
+                                "STACK": {
+                                    "block": {
+                                        "type": "controls_whileUntil",
+                                        "fields": { "MODE": "WHILE" },
+                                        "inputs": {
+                                            "BOOL": {
+                                                "block": {
+                                                    "type": "logic_compare",
+                                                    "fields": { "OP": "LT" },
+                                                    "inputs": {
+                                                        "A": { "block": { "type": "tank_pos_x" } },
+                                                        "B": { "block": { "type": "math_number", "fields": { "NUM": 250 } } }
+                                                    }
+                                                }
+                                            },
+                                            "DO": {
+                                                "block": {
+                                                    "type": "tank_move",
+                                                    "inputs": {
+                                                        "ANGLE": { "block": { "type": "math_number", "fields": { "NUM": 0 } } }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "next": {
+                                            "block": { "type": "tank_stop" }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "procedures_callnoreturn",
+                            "x": 0,
+                            "y": 210,
+                            "extraState": { "name": "jedKeStredu" }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "basic-functions-param",
+            "title": "Funkce s parametrem",
+            "category": "functions",
+            "categoryLabel": "Funkce",
+            "description": "Funkci můžeš předat vstupní parametry v závorkách, takže stejný kód snadno použiješ pro různé hodnoty (například různé cílové úhly).",
+            "pythonDescription": "Funkci můžeš předat vstupní parametry v závorkách za názvem funkce, takže stejný kód snadno použiješ pro různé hodnoty.",
+            "blockDescription": "Kliknutím na ozubené kolečko na bloku definice funkce můžeš přidat vstupní parametry, které se pak při volání funkce předávají jako vstupy.",
+            "example": "function utok(uhel) {\n    if (skenuj(uhel, 10) < Infinity) {\n        vystrel(uhel);\n    }\n}\n\nutok(45);",
+            "pythonExample": "import math\n\ndef utok(uhel):\n    if skenuj(uhel, 10) < math.inf:\n        vystrel(uhel)\n\nutok(45)",
+            "exampleDescription": "Definuje funkci utok s parametrem uhel, která zkontroluje radar v zadaném směru a při nalezení nepřítele vystřelí. Následně ji zavolá pro úhel 45°.",
+            "blockExample": {
+                "variables": [
+                    { "id": "doc_fn_uhel", "name": "uhel" }
+                ],
+                "blocks": {
+                    "languageVersion": 0,
+                    "blocks": [
+                        {
+                            "type": "procedures_defnoreturn",
+                            "x": 0,
+                            "y": 0,
+                            "fields": { "NAME": "utok" },
+                            "extraState": {
+                                "params": [
+                                    { "name": "uhel", "id": "doc_fn_uhel" }
+                                ]
+                            },
+                            "inputs": {
+                                "STACK": {
+                                    "block": {
+                                        "type": "controls_if",
+                                        "inputs": {
+                                            "IF0": {
+                                                "block": {
+                                                    "type": "logic_compare",
+                                                    "fields": { "OP": "LT" },
+                                                    "inputs": {
+                                                        "A": {
+                                                            "block": {
+                                                                "type": "tank_scan",
+                                                                "inputs": {
+                                                                    "ANGLE": { "block": { "type": "variables_get", "fields": { "VAR": { "id": "doc_fn_uhel" } } } },
+                                                                    "SPREAD": { "block": { "type": "math_number", "fields": { "NUM": 10 } } }
+                                                                }
+                                                            }
+                                                        },
+                                                        "B": { "block": { "type": "tank_infinity" } }
+                                                    }
+                                                }
+                                            },
+                                            "DO0": {
+                                                "block": {
+                                                    "type": "tank_shoot",
+                                                    "inputs": {
+                                                        "ANGLE": { "block": { "type": "variables_get", "fields": { "VAR": { "id": "doc_fn_uhel" } } } }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "type": "procedures_callnoreturn",
+                            "x": 0,
+                            "y": 180,
+                            "extraState": {
+                                "name": "utok",
+                                "params": ["uhel"]
+                            },
+                            "inputs": {
+                                "ARG0": { "block": { "type": "math_number", "fields": { "NUM": 45 } } }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,390 @@
+{
+    "levels": [
+        {
+            "id": "level-1",
+            "name": "Úroveň 1: První pohyb",
+            "task": "Dostaň tank do vyznačené oblasti v pravém horním rohu.",
+            "hint": {
+                "functions": ["jedVeSmeru"],
+                "tip": "Zadej úhel ve stupních tak, aby tank zamířil šikmo doprava nahoru (45°).",
+                "pythonTip": "Zadej úhel ve stupních tak, aby tank zamířil šikmo doprava nahoru (45°).",
+                "blockTip": "Použij blok jeď ve směru a zadej úhel 45° pro jízdu šikmo doprava nahoru."
+            },
+            "player": {
+                "position": [50, 50],
+                "trackAngle": 90,
+                "turretAngle": 90,
+                "radarAngle": 45,
+                "radarSpread": 10
+            },
+            "enemy": null,
+            "walls": [],
+            "target": {
+                "position": [500, 500],
+                "radius": 50
+            },
+            "goal": {
+                "type": "reachTarget"
+            },
+            "fail": {
+                "type": "none"
+            }
+        },
+        {
+            "id": "level-2",
+            "name": "Úroveň 2: Zastavení v cíli",
+            "task": "Dojeď do zeleného kruhu uprostřed mapy a zastav v něm.",
+            "hint": {
+                "functions": ["jedVeSmeru", "poziceX", "zastav"],
+                "tip": "Použij cyklus while: jeď doprava (0°), dokud je poziceX() menší než 350, a poté zavolej zastav().",
+                "pythonTip": "Použij cyklus while: jeď doprava (0°), dokud je pozice_x() menší než 350, a poté zavolej zastav().",
+                "blockTip": "Použij blok opakovat když z kategorie Cykly: jeď doprava (0°), dokud je pozice X menší než 350, a za cyklus vlož blok zastav tank."
+            },
+            "player": {
+                "position": [50, 250],
+                "trackAngle": 0,
+                "turretAngle": 0,
+                "radarAngle": 0,
+                "radarSpread": 10
+            },
+            "enemy": null,
+            "walls": [],
+            "target": {
+                "position": [350, 250],
+                "radius": 45
+            },
+            "goal": {
+                "type": "stopInTarget"
+            },
+            "fail": {
+                "type": "none"
+            }
+        },
+        {
+            "id": "level-3",
+            "name": "Úroveň 3: Cesta kolem zdi",
+            "task": "Dostaň tank do cíle v pravém horním rohu a vyhni se zdi uprostřed.",
+            "hint": {
+                "functions": ["jedVeSmeru", "poziceX", "poziceY"],
+                "tip": "Rozděl cestu na dva cykly while: nejprve jeď nahoru (90°), dokud je poziceY() menší než 450, a potom doprava (0°).",
+                "pythonTip": "Rozděl cestu na dva cykly while: nejprve jeď nahoru (90°), dokud je pozice_y() menší než 450, a potom doprava (0°).",
+                "blockTip": "Použij dva cykly opakovat když za sebou: nejprve jeď nahoru (90°) k Y = 450 a poté doprava (0°) do cíle."
+            },
+            "player": {
+                "position": [50, 50],
+                "trackAngle": 90,
+                "turretAngle": 90,
+                "radarAngle": 45,
+                "radarSpread": 10
+            },
+            "enemy": null,
+            "walls": [
+                {
+                    "position": [250, 250],
+                    "width": 80,
+                    "height": 80
+                }
+            ],
+            "target": {
+                "position": [500, 500],
+                "radius": 50
+            },
+            "goal": {
+                "type": "reachTarget"
+            },
+            "fail": {
+                "type": "none"
+            }
+        },
+        {
+            "id": "level-4",
+            "name": "Úroveň 4: Průjezd bludištěm",
+            "task": "Projeď slalomem kolem obou zdí až do cíle v pravém horním rohu.",
+            "hint": {
+                "functions": ["jedVeSmeru", "narazDoZdi", "poziceX", "poziceY"],
+                "tip": "Použij cykly while (!narazDoZdi()) pro jízdu až ke kraji mapy a poziceX() / poziceY() pro objetí stěn.",
+                "pythonTip": "Použij cykly while not naraz_do_zdi(): pro jízdu až ke kraji mapy a pozice_x() / pozice_y() pro objetí stěn.",
+                "blockTip": "Kombinuj blok opakovat když s podmínkou není náraz do zdi (kategorie Logika) a kontrolou pozice X / pozice Y."
+            },
+            "player": {
+                "position": [60, 60],
+                "trackAngle": 90,
+                "turretAngle": 90,
+                "radarAngle": 90,
+                "radarSpread": 10
+            },
+            "enemy": null,
+            "walls": [
+                {
+                    "position": [180, 175],
+                    "width": 36,
+                    "height": 350
+                },
+                {
+                    "position": [340, 325],
+                    "width": 36,
+                    "height": 350
+                }
+            ],
+            "target": {
+                "position": [445, 445],
+                "radius": 45
+            },
+            "goal": {
+                "type": "reachTarget"
+            },
+            "fail": {
+                "type": "none"
+            }
+        },
+        {
+            "id": "level-5",
+            "name": "Úroveň 5: Střelba na cíl",
+            "task": "Znič nehybný nepřátelský tank v pravém horním rohu.",
+            "hint": {
+                "functions": ["vystrel", "zivotyProtivnika"],
+                "tip": "Vlož příkaz vystrel(45) do cyklu while (zivotyProtivnika() > 0).",
+                "pythonTip": "Vlož příkaz vystrel(45) do cyklu while zivoty_protivnika() > 0:.",
+                "blockTip": "Vlož blok vystřel ve směru 45 do cyklu opakovat když životy protivníka > 0."
+            },
+            "player": {
+                "position": [50, 50],
+                "trackAngle": 90,
+                "turretAngle": 90,
+                "radarAngle": 45,
+                "radarSpread": 10
+            },
+            "enemy": {
+                "position": [450, 450],
+                "trackAngle": -90,
+                "turretAngle": -90,
+                "radarAngle": 225,
+                "radarSpread": 10,
+                "maxHealth": 30
+            },
+            "walls": [],
+            "target": null,
+            "goal": {
+                "type": "destroyEnemy"
+            },
+            "fail": {
+                "type": "playerDestroyed"
+            }
+        },
+        {
+            "id": "level-6",
+            "name": "Úroveň 6: Průzkum radarem",
+            "task": "Najdi nepřátelský tank pomocí radaru a znič ho.",
+            "hint": {
+                "functions": ["skenuj", "vystrel", "zivotyProtivnika"],
+                "tip": "Ulož si úhel do proměnné (var uhel = 0), v cyklu zvětšuj uhel a při podmínce if (skenuj(uhel, 10) < Infinity) vystřel.",
+                "pythonTip": "Ulož si úhel do proměnné (uhel = 0), v cyklu zvětšuj uhel a při podmínce if skenuj(uhel, 10) < math.inf: vystřel.",
+                "blockTip": "Vytvoř proměnnou uhel, v cyklu kontroluj blokem pokud, zda skenuj směr uhel < nekonečno (Infinity), a při nálezu vystřel."
+            },
+            "player": {
+                "position": [250, 50],
+                "trackAngle": 90,
+                "turretAngle": 90,
+                "radarAngle": 0,
+                "radarSpread": 10
+            },
+            "enemy": {
+                "position": [110, 410],
+                "trackAngle": -90,
+                "turretAngle": -90,
+                "radarAngle": 270,
+                "radarSpread": 10,
+                "maxHealth": 35
+            },
+            "walls": [],
+            "target": null,
+            "goal": {
+                "type": "destroyEnemy"
+            },
+            "fail": {
+                "type": "playerDestroyed"
+            }
+        },
+        {
+            "id": "level-7",
+            "name": "Úroveň 7: Pohyblivý cíl",
+            "task": "Znič nepřátelský tank, který hlídkuje zleva doprava.",
+            "hint": {
+                "functions": ["skenuj", "vystrel", "zivotyProtivnika"],
+                "tip": "V cyklu plynule otáčej radar (např. uhel = (uhel + 5) % 180) a kdykoli skenuj(uhel, 12) < Infinity, okamžitě vystřel.",
+                "pythonTip": "V cyklu plynule otáčej radar (např. uhel = (uhel + 5) % 180) a kdykoli skenuj(uhel, 12) < math.inf:, okamžitě vystřel.",
+                "blockTip": "Otáčej proměnnou uhel pomocí zbytku po dělení (Matematika) a v bloku pokud střílej vždy, když radar zachytí cíl."
+            },
+            "player": {
+                "position": [250, 50],
+                "trackAngle": 90,
+                "turretAngle": 90,
+                "radarAngle": 90,
+                "radarSpread": 10
+            },
+            "enemy": {
+                "position": [440, 440],
+                "trackAngle": 180,
+                "turretAngle": 270,
+                "radarAngle": 270,
+                "radarSpread": 10,
+                "maxHealth": 40,
+                "ai": {
+                    "type": "patrolHorizontal",
+                    "minX": 60,
+                    "maxX": 440,
+                    "initialAngle": 180
+                }
+            },
+            "walls": [],
+            "target": null,
+            "goal": {
+                "type": "destroyEnemy"
+            },
+            "fail": {
+                "type": "playerDestroyed"
+            }
+        },
+        {
+            "id": "level-8",
+            "name": "Úroveň 8: Pod palbou",
+            "task": "Nepřítel opětuje palbu! Pohybuj se, vyhýbej se střelám a znič ho.",
+            "hint": {
+                "functions": ["jedVeSmeru", "poziceX", "skenuj", "vystrel", "zivoty"],
+                "tip": "Střídej jízdu doleva a doprava pomocí podmínky if / else podle poziceX(), aby tě nepřítel netrefil, a zároveň skenuj a střílej.",
+                "pythonTip": "Střídej jízdu doleva a doprava pomocí podmínky if / elif podle pozice_x(), aby tě nepřítel netrefil, a zároveň skenuj a střílej.",
+                "blockTip": "Použij podmínku pokud k přepínání směru jízdy mezi levou a pravou stranou mapy a současně v cyklu skenuj a střílej."
+            },
+            "player": {
+                "position": [80, 70],
+                "trackAngle": 0,
+                "turretAngle": 45,
+                "radarAngle": 45,
+                "radarSpread": 10
+            },
+            "enemy": {
+                "position": [420, 430],
+                "trackAngle": 225,
+                "turretAngle": 225,
+                "radarAngle": 225,
+                "radarSpread": 12,
+                "maxHealth": 50,
+                "ai": {
+                    "type": "turretShooter",
+                    "shootIntervalTicks": 85,
+                    "aimJitter": 6
+                }
+            },
+            "walls": [],
+            "target": null,
+            "goal": {
+                "type": "destroyEnemy"
+            },
+            "fail": {
+                "type": "playerDestroyed"
+            }
+        },
+        {
+            "id": "level-9",
+            "name": "Úroveň 9: Taktický kryt",
+            "task": "Poraz hlídkujícího a střílejícího soupeře v aréně se středovou zdí.",
+            "hint": {
+                "functions": ["jedVeSmeru", "poziceX", "skenuj", "vystrel", "zivoty", "zivotyProtivnika"],
+                "tip": "Rozděl program do vlastních funkcí (např. jedna pro pohyb/úhyb a druhá pro zaměření a střelbu kolem krytu). Pozor, zeď uprostřed blokuje střely.",
+                "pythonTip": "Rozděl program do vlastních funkcí pomocí def (např. pohyb a utok), abys snadno kombinoval úhyb a střelbu po stranách zdi.",
+                "blockTip": "Vytvoř si vlastní bloky v kategorii Funkce (např. pro úhybný pohyb a pro skenování se střelbou) a volej je v hlavním cyklu."
+            },
+            "player": {
+                "position": [70, 70],
+                "trackAngle": 0,
+                "turretAngle": 45,
+                "radarAngle": 45,
+                "radarSpread": 12
+            },
+            "enemy": {
+                "position": [430, 430],
+                "trackAngle": 180,
+                "turretAngle": 225,
+                "radarAngle": 225,
+                "radarSpread": 12,
+                "maxHealth": 60,
+                "ai": {
+                    "type": "patrolAndShoot",
+                    "minX": 70,
+                    "maxX": 430,
+                    "initialAngle": 180,
+                    "shootIntervalTicks": 90,
+                    "aimJitter": 7
+                }
+            },
+            "walls": [
+                {
+                    "position": [250, 250],
+                    "width": 180,
+                    "height": 40
+                }
+            ],
+            "target": null,
+            "goal": {
+                "type": "destroyEnemy"
+            },
+            "fail": {
+                "type": "playerDestroyed"
+            }
+        },
+        {
+            "id": "level-10",
+            "name": "Úroveň 10: Finální souboj",
+            "task": "Poraz finálního soupeře, který aktivně manévruje a brání se palbou.",
+            "hint": {
+                "functions": ["jedVeSmeru", "poziceX", "poziceY", "skenuj", "vystrel", "zivoty", "zivotyProtivnika", "narazDoZdi"],
+                "tip": "Využij všechny znalosti: vlastní funkce pro manévrování kolem sloupů, rychlé skenování radarem a přesnou palbu. Při nízkých životech zkus změnit strategii pohybu.",
+                "pythonTip": "Využij vlastní funkce (def), aktivní úhybný pohyb kolem překážek a plynulé skenování radarem. Soupeř po ztrátě poloviny životů zrychlí manévrování.",
+                "blockTip": "Rozděl logiku do vlastních funkcí: neustále kličkuj, sleduj své pozice i životy a pomocí radaru zaměřuj a nič soupeře."
+            },
+            "player": {
+                "position": [70, 70],
+                "trackAngle": 0,
+                "turretAngle": 45,
+                "radarAngle": 45,
+                "radarSpread": 12
+            },
+            "enemy": {
+                "position": [430, 430],
+                "trackAngle": 180,
+                "turretAngle": 225,
+                "radarAngle": 225,
+                "radarSpread": 12,
+                "maxHealth": 100,
+                "ai": {
+                    "type": "bossFighter",
+                    "minX": 60,
+                    "maxX": 440,
+                    "minY": 330,
+                    "maxY": 450,
+                    "shootIntervalTicks": 60,
+                    "aimJitter": 5
+                }
+            },
+            "walls": [
+                {
+                    "position": [160, 250],
+                    "width": 56,
+                    "height": 56
+                },
+                {
+                    "position": [340, 250],
+                    "width": 56,
+                    "height": 56
+                }
+            ],
+            "target": null,
+            "goal": {
+                "type": "destroyEnemy"
+            },
+            "fail": {
+                "type": "playerDestroyed"
+            }
+        }
+    ]
+}
